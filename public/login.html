@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102f25" />
+    <title>登录 · 到店登记</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: #14201c;
+        background: radial-gradient(1200px 600px at 20% 0%, #17493a 0%, #0d2a22 45%, #081c17 100%);
+      }
+      .card {
+        width: 100%; max-width: 400px; background: #fff; border-radius: 18px; padding: 34px 32px 26px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, .35);
+      }
+      .mark {
+        width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+        background: linear-gradient(135deg, #1f8a63, #0f6047); color: #fff; font-weight: 700; font-size: 18px;
+        letter-spacing: .5px;
+      }
+      h1 { font-size: 22px; margin: 18px 0 6px; letter-spacing: .5px; }
+      p.sub { margin: 0 0 24px; color: #6b7a74; font-size: 13px; }
+      label { display: block; font-size: 13px; color: #3d4c46; margin: 0 0 6px; font-weight: 600; }
+      .field { margin-bottom: 16px; }
+      input {
+        width: 100%; height: 44px; padding: 0 14px; border: 1px solid #d7ded9; border-radius: 10px;
+        font-size: 15px; color: #14201c; background: #fbfdfc; outline: none; transition: border-color .15s, box-shadow .15s;
+      }
+      input:focus { border-color: #1f8a63; box-shadow: 0 0 0 3px rgba(31, 138, 99, .15); background: #fff; }
+      button {
+        width: 100%; height: 46px; margin-top: 6px; border: 0; border-radius: 10px; cursor: pointer;
+        background: linear-gradient(135deg, #1f8a63, #14704f); color: #fff; font-size: 15px; font-weight: 600;
+        letter-spacing: 2px; transition: filter .15s, transform .05s;
+      }
+      button:hover { filter: brightness(1.06); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .65; cursor: default; }
+      .error {
+        display: none; margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+        background: #fdeceb; color: #b3261e; font-size: 13px;
+      }
+      .error.show { display: block; }
+      .foot { margin-top: 22px; display: flex; justify-content: space-between; color: #8a978f; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <form class="card" id="loginForm" autocomplete="on">
+      <div class="mark">到</div>
+      <h1>到店登记 · 运营工作台</h1>
+      <p class="sub">请输入管理员账号后进入系统</p>
+
+      <div class="field">
+        <label for="username">用户名</label>
+        <input id="username" name="username" autocomplete="username" placeholder="请输入用户名" required />
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+      </div>
+
+      <button id="submitButton" type="submit">登 录</button>
+      <div class="error" id="errorBox"></div>
+
+      <div class="foot"><span>数据仅授权人员可见</span><span>每日自动备份</span></div>
+    </form>
+
+    <script>
+      const form = document.getElementById('loginForm');
+      const errorBox = document.getElementById('errorBox');
+      const submitButton = document.getElementById('submitButton');
+      const usernameInput = document.getElementById('username');
+
+      usernameInput.focus();
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.add('show');
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errorBox.classList.remove('show');
+        submitButton.disabled = true;
+        submitButton.textContent = '登录中…';
+        try {
+          const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: usernameInput.value.trim(),
+              password: document.getElementById('password').value
+            })
+          });
+          const body = await response.json().catch(() => null);
+          if (!response.ok) throw new Error(body?.message || '登录失败');
+          window.location.replace('/');
+        } catch (error) {
+          showError(error.message || '登录失败');
+          submitButton.disabled = false;
+          submitButton.textContent = '登 录';
+        }
+      });
+    </script>
+  </body>
+</html>

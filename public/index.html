@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102f25" />
+    <meta name="description" content="客户预约与到店信息管理工作台" />
+    <title>到店登记 · 运营工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-cluster">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="brand-copy"><div class="brand-name">到店登记</div><div class="brand-subtitle">客户预约与到店信息管理</div></div>
+        </div>
+        <div class="topbar-meta"><span class="live-status"><i></i>数据实时同步</span><span id="headerDate">客户触点管理</span><button id="logoutButton" type="button" class="topbar-logout">退出</button></div>
+        <button id="newRecordButton" class="primary topbar-cta"><b>＋</b> 快捷登记</button>
+      </header>
+
+      <main>
+        <section class="page-intro" aria-labelledby="pageTitle">
+          <div class="intro-copy">
+            <div class="eyebrow">CUSTOMER FLOW / 2026</div>
+            <h1 id="pageTitle">把每一次到店机会，<em>变成确定的增长。</em></h1>
+            <p>集中管理预约、到店与客资反馈，让门店跟进更清晰、更及时。</p>
+          </div>
+          <div class="overview-metrics" aria-label="数据概览">
+            <div class="metric-card"><span>登记总量</span><strong id="totalMetric">0</strong><small>当前筛选范围</small></div>
+            <div class="metric-card"><span>门店覆盖</span><strong id="storeMetric">0</strong><small>正在服务的门店</small></div>
+            <div class="metric-card metric-accent"><span>当前页</span><strong id="visibleMetric">0</strong><small>条记录 · 可直接编辑</small></div>
+          </div>
+        </section>
+
+        <section class="control-bar" aria-label="查询及常用操作">
+          <div class="search-area">
+            <label class="search-field" for="keyword"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg><input id="keyword" placeholder="搜索手机号、车牌号、备注" /></label>
+            <button id="searchButton" class="primary">查询</button><button id="resetButton" class="secondary">重置</button>
+          </div>
+          <div class="toolbar-actions">
+            <button id="statisticsButton" class="secondary action-button"><span class="action-icon">◒</span>统计视图</button>
+            <button id="storeManageButton" class="secondary action-button"><span class="action-icon">⌂</span>门店管理</button>
+            <span class="action-divider" aria-hidden="true"></span>
+            <button id="templateButton" class="secondary action-button"><span class="action-icon">↓</span>下载模板</button>
+            <button id="importButton" class="secondary action-button"><span class="action-icon">↥</span>导入 Excel</button>
+            <button id="exportButton" class="secondary action-button"><span class="action-icon">↧</span>导出 Excel</button>
+            <input id="importFile" type="file" accept=".xlsx,.xls" hidden />
+          </div>
+        </section>
+
+        <section class="records-section" aria-labelledby="recordsTitle">
+          <div class="section-heading"><div><div class="eyebrow">LIVE REGISTER</div><h2 id="recordsTitle">登记记录 <span class="record-count" id="sectionRecordCount">0</span></h2></div><div class="section-note"><span class="pulse-dot"></span>双击单元格即可快速编辑</div></div>
+          <div class="table-card">
+            <p id="recordTableHint" class="table-hint"><span class="hint-icon">✦</span>提示：双击单元格，或聚焦后按 Enter，可快速编辑；按 Esc 取消。</p>
+            <div class="table-wrap"><table aria-describedby="recordTableHint"><thead><tr><th><button class="column-filter-trigger" data-column-filter="date" aria-expanded="false">日期 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="phone" aria-expanded="false">手机号 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="plateNumber" aria-expanded="false">车牌号 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="enterpriseWechat" aria-expanded="false">企微 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="personalWechat" aria-expanded="false">私微 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="appointment" aria-expanded="false">预约日期 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="arrival" aria-expanded="false">到店日期 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="arrived" aria-expanded="false">到店 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="customerFeedback" aria-expanded="false">客资反馈 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="store" aria-expanded="false">去向门店 <span>⌄</span></button></th><th><button class="column-filter-trigger" data-column-filter="notes" aria-expanded="false">备注 <span>⌄</span></button></th><th>操作</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+            <div class="pagination"><span id="totalText">共 0 条</span><button id="previousPage" class="secondary">上一页</button><span id="pageText">第 1 页</span><button id="nextPage" class="secondary">下一页</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="recordDialog"><form id="recordForm" method="dialog" novalidate><div class="dialog-header"><div><div class="eyebrow">RECORD DETAIL</div><h2 id="dialogTitle">快捷登记</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="关闭">×</button></div><input id="recordId" type="hidden" /><div class="form-grid"><label><span class="field-label"><span class="required-mark" aria-hidden="true">*</span>日期</span><span class="date-control"><input id="date" type="date" /><button type="button" class="clear-date-button" data-clear-input="date" aria-label="清空日期">×</button></span></label><label><span class="field-label"><span class="required-mark" aria-hidden="true">*</span>手机号</span><input id="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="11 位手机号" /></label><label>车牌号<span class="plate-input-control"><input id="plateNumber" maxlength="8" autocapitalize="characters" placeholder="如 川A12345" /><button type="button" id="choosePlateButton" class="plate-select-button" aria-haspopup="dialog">选择车牌</button></span></label><label><span class="field-label"><span class="required-mark" aria-hidden="true">*</span>去向门店</span><select id="destinationStore"></select></label><label><span class="field-label"><span class="required-mark" aria-hidden="true">*</span>是否添加企业微信</span><select id="enterpriseWechat"><option value="false">否</option><option value="true">是</option></select></label><label><span class="field-label"><span class="required-mark" aria-hidden="true">*</span>是否添加个人微信</span><select id="personalWechat"><option value="false">否</option><option value="true">是</option></select></label><label>预约日期<span class="date-control"><input id="appointmentTime" type="date" /><button type="button" class="clear-date-button" data-clear-input="appointmentTime" aria-label="清空预约日期">×</button></span></label><label>到店日期<span class="date-control"><input id="arrivalTime" type="date" /><button type="button" class="clear-date-button" data-clear-input="arrivalTime" aria-label="清空到店日期">×</button></span></label><label>是否到店（可后补）<select id="arrived"><option value="">待确认</option><option value="true">是</option><option value="false">否</option></select></label><label>是否反馈客资<select id="customerFeedback"><option value="false">否</option><option value="true">是</option></select></label><label class="full">备注<textarea id="notes" maxlength="500" rows="3" placeholder="最多 500 个字符"></textarea></label></div><div class="dialog-actions"><button type="button" id="cancelButton" class="secondary">取消</button><button class="primary" id="saveButton">保存记录</button></div></form></dialog>
+    <dialog id="plateDialog" class="plate-dialog" aria-labelledby="plateDialogTitle"><div class="plate-dialog-content"><div class="dialog-header"><div><div class="eyebrow">LICENSE PLATE</div><h2 id="plateDialogTitle">选择车牌号</h2></div><button type="button" id="closePlateDialog" class="icon-button" aria-label="关闭">×</button></div><p class="plate-dialog-tip">可直接点选车牌，也可关闭后手动输入；保存前会校验车牌格式。</p><div id="plateSelectorPreview" class="plate-selector-preview"></div><p id="plateSelectorHint" class="plate-selector-hint" aria-live="polite"></p><section class="plate-keyboard-section"><h3>省份简称</h3><div id="plateProvinceKeys" class="plate-keyboard plate-province-keys"></div></section><section class="plate-keyboard-section"><h3>地区字母</h3><div id="plateLetterKeys" class="plate-keyboard"></div></section><section class="plate-keyboard-section"><div class="plate-keyboard-heading"><h3>号码字符</h3><span>还可选择新能源 6 位号码</span></div><div id="plateSuffixKeys" class="plate-keyboard plate-suffix-keys"></div></section><div class="plate-dialog-actions"><button type="button" id="plateBackspaceButton" class="secondary">退格</button><button type="button" id="plateClearButton" class="secondary">清空</button><button type="button" id="confirmPlateButton" class="primary">确认车牌</button></div></div></dialog>
+    <dialog id="storeDialog"><form id="storeForm" method="dialog"><div class="dialog-header"><div><div class="eyebrow">WORKSPACE SETTINGS</div><h2>门店管理</h2></div><button type="button" id="closeStoreDialog" class="icon-button" aria-label="关闭">×</button></div><p class="hint">新增、修改后会同步更新登记表单的门店下拉列表。已有登记数据的门店不可删除。</p><div class="store-create"><input id="storeName" maxlength="30" placeholder="输入门店名称" required /><button class="primary" id="saveStoreButton">新增门店</button></div><ul id="storeList" class="store-list"></ul><div class="dialog-actions"><button type="button" id="cancelStoreButton" class="secondary">关闭</button></div></form></dialog>
+    <dialog id="statisticsDialog"><div class="statistics-content"><div class="dialog-header statistics-header"><div><div class="eyebrow">PERFORMANCE OVERVIEW</div><h2>每日门店统计</h2><p>查看登记量、到店转化与每日变化趋势</p></div><button type="button" id="closeStatisticsDialog" class="icon-button" aria-label="关闭">×</button></div><div class="statistics-filter"><label>去向门店<select id="statisticsStoreFilter"><option value="">全部门店</option></select></label><label>开始日期<span class="date-control"><input id="statisticsDateFrom" type="date" /><button type="button" class="clear-date-button" data-clear-input="statisticsDateFrom" aria-label="清空开始日期">×</button></span></label><label>结束日期<span class="date-control"><input id="statisticsDateTo" type="date" /><button type="button" class="clear-date-button" data-clear-input="statisticsDateTo" aria-label="清空结束日期">×</button></span></label><button id="statisticsSearchButton" class="primary">查询数据</button><button id="statisticsResetButton" class="secondary">重置</button></div><div class="statistics-summary"><div class="summary-card registration"><span>登记总量</span><strong id="statisticsRegistrationCount">0</strong><small>所选范围内的登记记录</small></div><div class="summary-card arrival"><span>到店总量</span><strong id="statisticsArrivalCount">0</strong><small>已确认到店的客户</small></div><div class="summary-card rate"><span>到店率</span><strong id="statisticsArrivalRate">0%</strong><small>到店量 / 登记总量</small></div></div><section class="statistics-chart-card" aria-labelledby="statisticsChartTitle"><div class="statistics-card-heading"><div><span class="statistics-kicker">DAILY TREND</span><h3 id="statisticsChartTitle">每日到店趋势</h3></div><div class="chart-legend"><span><i class="registration-dot"></i>登记量</span><span><i class="arrival-dot"></i>到店量</span><span><i class="rate-dot"></i>到店率</span></div></div><div id="statisticsChart" class="statistics-chart" role="img" aria-label="每日登记量、到店量与到店率趋势图"></div></section><section class="statistics-detail-card" aria-labelledby="statisticsDetailTitle"><div class="statistics-card-heading"><div><span class="statistics-kicker">DETAILS</span><h3 id="statisticsDetailTitle">门店明细</h3></div><span id="statisticsRecordCount" class="statistics-record-count">0 条数据</span></div><div class="statistics-table-wrap"><table><thead><tr><th>登记日期</th><th>去向门店</th><th>登记量</th><th>到店量</th><th>到店率</th></tr></thead><tbody id="statisticsBody"></tbody></table></div></section></div></dialog>
+    <dialog id="deleteDialog"><form method="dialog"><div class="dialog-header"><div><div class="eyebrow">IRREVERSIBLE ACTION</div><h2>确认删除</h2></div><button type="button" id="closeDeleteDialog" class="icon-button" aria-label="关闭">×</button></div><p id="deleteMessage" class="delete-message">删除后无法恢复，是否继续？</p><div class="dialog-actions"><button type="button" id="cancelDeleteButton" class="secondary">取消</button><button type="button" id="confirmDeleteButton" class="danger-button">确认删除</button></div></form></dialog>
+    <div id="columnFilterPanel" class="column-filter-panel" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

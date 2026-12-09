@@ -1,0 +1,17 @@
+{
+  "name": "store-visit-register",
+  "version": "1.0.0",
+  "private": true,
+  "description": "门店客户到店登记应用",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
